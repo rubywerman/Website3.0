@@ -1,12 +1,334 @@
-body {
-    font-family: 'Roboto', sans-serif;
-    font-size: 28px;
-    font-weight: 430px;
-    margin-top: 70px;
-    margin-left: 10px;
-    margin-right: 5px;
-    /* background-size: 20px 20px;
-    background-image:
-      linear-gradient(to right, rgb(230, 230, 230) 1px, transparent 1px),
-      linear-gradient(to bottom,  rgb(230, 230, 230) 1px, transparent 1px); */
+.filters-page {
+  background: rgb(247, 244, 239);
+  box-sizing: border-box;
+  color: rgb(31, 31, 31);
+  max-width: none;
+  padding-top: 8px;
+  padding-right: 24px;
+  width: 100%;
+}
+
+.filters-page-inline {
+  padding-right: 24px;
+  padding-top: 8px;
+}
+
+.filters-page-inline .filters-intro,
+.filters-page-inline .filters-collaborators,
+.filters-page-inline .filters-section-heading p,
+.filters-page-inline .filters-footer p {
+  color: rgb(34, 34, 35);
+  font-size: 22px;
+  line-height: 1.4;
+  margin-top: 6px;
+}
+
+.filters-page-inline .filters-section-heading h2 {
+  color: rgb(34, 34, 35);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.filters-page-inline .filters-metrics-label {
+  color: rgb(34, 34, 35);
+  font-size: 22px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.filters-page-inline .filters-metric strong {
+  font-size: 28px;
+}
+
+.filters-page-inline .filters-metric span,
+.filters-page-inline .video-cell-stat,
+.filters-page-inline .video-link {
+  color: rgb(101, 129, 153);
+}
+
+.filters-page-inline .video-cell-meta h3 {
+  color: rgb(34, 34, 35);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.filters-topbar {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.filters-topbar-spacer {
+  flex: 1;
+}
+
+.filters-social-links {
+  margin-left: 0;
+  padding-top: 0;
+}
+
+.filters-hero {
+  margin-top: 0;
+}
+
+.filters-section,
+.filters-footer {
+  margin-top: 64px;
+}
+
+.filters-kicker {
+  color: rgb(120, 120, 116);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.filters-title {
+  font-size: clamp(38px, 6vw, 76px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+  margin: 0;
+  max-width: 920px;
+}
+
+.filters-intro,
+.filters-collaborators,
+.filters-section-heading p,
+.filters-footer p {
+  color: rgb(72, 72, 70);
+  font-size: 21px;
+  line-height: 1.55;
+  margin: 18px 0 0;
+  max-width: 860px;
+}
+
+.filters-collaborators {
+  max-width: 980px;
+}
+
+.filters-metrics {
+  border-top: 1px solid rgb(229, 226, 220);
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 38px;
+  padding-top: 22px;
+}
+
+.filters-metrics-label {
+  color: rgb(126, 124, 119);
+  font-size: 13px;
+  grid-column: 1 / -1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.filters-metric {
+  background: rgb(247, 244, 239);
+  border: 1px solid rgb(236, 232, 226);
+  border-radius: 28px;
+  box-shadow: 0 10px 30px rgba(33, 31, 28, 0.04);
+  min-height: 122px;
+  padding: 24px 22px;
+}
+
+.filters-metric strong {
+  display: block;
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.filters-metric span {
+  color: rgb(126, 124, 119);
+  display: block;
+  font-size: 15px;
+  margin-top: 10px;
+  text-transform: uppercase;
+}
+
+.filters-section-heading {
+  margin-bottom: 26px;
+}
+
+.filters-section-heading-wide {
+  align-items: flex-end;
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.filters-section-heading h2 {
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.video-gallery {
+  display: grid;
+  gap: 28px;
+  grid-auto-columns: minmax(240px, 1fr);
+  grid-auto-flow: column;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.video-cell {
+  transition: transform 0.24s ease;
+}
+
+.video-cell:hover {
+  transform: translateY(-3px);
+}
+
+.video-frame {
+  aspect-ratio: 4 / 5.8;
+  background: rgb(247, 244, 239);
+  border-radius: 26px;
+  overflow: hidden;
+}
+
+.video-embed-wrap,
+.video-embed {
+  height: 100%;
+  width: 100%;
+}
+
+.video-embed {
+  border: 0;
+  display: block;
+}
+
+.video-poster-shell {
+  height: 100%;
+}
+
+.video-static-image {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.video-cell-meta {
+  align-items: baseline;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 12px 2px 0;
+}
+
+.video-cell-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.video-cell-meta h3 {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.video-cell-stat {
+  color: rgb(128, 123, 116);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.video-cell-stat:empty {
+  display: none;
+}
+
+.video-link {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.video-cell-compact .video-frame {
+  aspect-ratio: 4 / 6;
+}
+
+.video-cell-compact .video-cell-meta h3 {
+  font-size: 18px;
+}
+
+.filters-footer {
+  padding-bottom: 52px;
+}
+
+@media (max-width: 1080px) {
+  .filters-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+@media (max-width: 900px) {
+  .filters-section-heading-wide {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .video-gallery {
+    gap: 18px;
+    grid-auto-columns: minmax(290px, 84vw);
+    scroll-snap-type: x proximity;
+  }
+
+  .video-cell {
+    scroll-snap-align: start;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .filters-page {
+    padding-top: 0;
+    padding-right: 12px;
+  }
+
+  .filters-section,
+  .filters-footer {
+    margin-top: 46px;
+  }
+
+  .filters-topbar {
+    margin-bottom: 18px;
+  }
+
+  .filters-title {
+    font-size: 46px;
+  }
+
+  .filters-intro,
+  .filters-collaborators,
+  .filters-section-heading p,
+  .filters-footer p {
+    font-size: 18px;
+  }
+
+  .filters-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters-metric {
+    min-height: 100px;
+    padding: 18px;
+  }
+
+  .filters-metric strong {
+    font-size: 28px;
+  }
+
+  .video-cell-meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+}

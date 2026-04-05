@@ -52,6 +52,14 @@
     line-height: 1.4;
   }
 
+  .content-fullpage {
+    font-size: inherit;
+    line-height: inherit;
+    margin-top: -20px;
+    margin-bottom: 10px;
+    width: 100%;
+  }
+
   body {
     font-family: 'Roboto', sans-serif;
     font-size: 28px;

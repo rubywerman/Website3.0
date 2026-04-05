@@ -1,18 +1,14 @@
 import { React, useState } from 'react';
 import Sentence from './Sentence';
 import WorkText from './WorkText';
+import { FiltersContent } from './FiltersPage';
 import egg from '../assets/egg.png'
 import cracked from '../assets/cracked.png'
-import { Link } from 'react-router-dom';
 
 const SentencesList = () => {
   const sentences = [
     { sentence: 'Writes code.', triggerWord: 'code', content:  <WorkText isOpen={false}/> },
-    { sentence: 'Makes filters.', triggerWord: 'filters', content: (
-      <p>
-        I create augmented reality filters for Instagram, TikTok, and Snapchat. My filters have over 1.6 billion impressions worldwide. More info <Link to="/filters" className="underlined">here.</Link>
-      </p>
-    ), }
+    { sentence: 'Makes filters.', triggerWord: 'filters', content: <FiltersContent inline />, contentClassName: 'content content-fullpage' }
   ];
 
   const [openStates, setOpenStates] = useState(Array(sentences.length).fill(false));
@@ -38,6 +34,8 @@ const SentencesList = () => {
           {...sentenceData}
           isOpen={openStates[index]}
           toggleDropdown={() => toggleDropdown(index)}
+          onActivate={sentenceData.onActivate}
+          contentClassName={sentenceData.contentClassName}
           content={index === 0 ? <WorkText isOpen={isWorkTextOpen}/> : sentenceData.content}
         />
       ))}
