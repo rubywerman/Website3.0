@@ -11,12 +11,12 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { track } from '../analytics';
 
 const metricItems = [
-  { value: '2.9B', label: 'views' },
-  { value: '215.5M', label: 'tries' },
-  { value: '4.1M', label: 'posts' },
-  { value: '172M', label: 'likes' },
-  { value: '6.7M', label: 'shares' },
-  { value: '41k', label: 'followers' },
+  { value: '3.1B', label: 'views' },
+  { value: '227.1M', label: 'tries' },
+  { value: '4.3M', label: 'posts' },
+  { value: '180M', label: 'likes' },
+  { value: '7.1M', label: 'shares' },
+  { value: '40k', label: 'followers' },
 ];
 
 const paidWork = [
