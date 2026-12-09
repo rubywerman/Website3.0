@@ -249,7 +249,10 @@ export function FiltersContent({ inline = false }) {
       </section>
 
       <section className="filters-metrics" aria-label="Filter metrics">
-        <div className="filters-metrics-label">Personal page stats</div>
+        <div className="filters-metrics-label">
+          <span>Personal page stats</span>
+          <span className="filters-rank-badge">★ Top 1% of effect creators</span>
+        </div>
         {metricItems.map((item) => (
           <MetricCard key={item.label} item={item} />
         ))}
