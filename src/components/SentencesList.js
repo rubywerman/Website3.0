@@ -4,11 +4,12 @@ import WorkText from './WorkText';
 import { FiltersContent } from './FiltersPage';
 import egg from '../assets/egg.png'
 import cracked from '../assets/cracked.png'
+import { track } from '../analytics';
 
 const SentencesList = () => {
   const sentences = [
-    { sentence: 'Writes code.', triggerWord: 'code', content:  <WorkText isOpen={false}/> },
-    { sentence: 'Makes filters.', triggerWord: 'filters', content: <FiltersContent inline />, contentClassName: 'content content-fullpage' }
+    { id: 'work', sentence: 'Writes code.', triggerWord: 'code', content:  <WorkText isOpen={false}/> },
+    { id: 'filters', sentence: 'Makes filters.', triggerWord: 'filters', content: <FiltersContent inline />, contentClassName: 'content content-fullpage' }
   ];
 
   const [openStates, setOpenStates] = useState(Array(sentences.length).fill(false));
@@ -16,14 +17,17 @@ const SentencesList = () => {
 
   const toggleAll = () => {
     const areAllOpen = openStates.every(state => state);
+    if (!areAllOpen) track('crack_egg');
     setOpenStates(Array(sentences.length).fill(!areAllOpen));
     setWorkTextOpen(!isWorkTextOpen); 
   };
 
   const toggleDropdown = index => {
+    const opening = !openStates[index];
     const newOpenStates = Array(sentences.length).fill(false); 
-    newOpenStates[index] = !openStates[index]; 
+    newOpenStates[index] = opening; 
     setOpenStates(newOpenStates);
+    if (opening) track(`open_${sentences[index].id}`);
 };
 
   return (

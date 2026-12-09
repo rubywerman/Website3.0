@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import './Sentence.css';
 import './filtersPage.css';
 import prediction from '../assets/filterIcons/prediction.png';
@@ -8,6 +8,7 @@ import crumbl from '../assets/filterIcons/crumbl.png';
 import booBasket from '../assets/filterIcons/booBasket.png';
 import { faTiktok } from '@fortawesome/free-brands-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { track } from '../analytics';
 
 const metricItems = [
   { value: '2.9B', label: 'views' },
@@ -285,6 +286,12 @@ export function FiltersContent({ inline = false }) {
 }
 
 function FiltersPage() {
+  // The site uses a HashRouter, so GA records rubywerman.me/#/filters as "/".
+  // This event tells the standalone filters page apart from the homepage.
+  useEffect(() => {
+    track('view_filters_page');
+  }, []);
+
   return (
     <div className="Home">
       <FiltersContent />
