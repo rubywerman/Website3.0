@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#083b47"><title>Casey’s Krill</title><style>*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--foam:#fff4df;--pink:#ffc0ad;--mint:#b3dece;--line:#85bdac69;--deep:0;--mark:0%;font:16px/1.5 system-ui,sans-serif}
+body{margin:0;background:#072732;color:var(--foam)}
+.water{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 77% -30%,#63ac9b 0%,transparent 63%),linear-gradient(160deg,#105763,#0b3847 55%,#041b2b)}
+.water::after{content:'';position:absolute;inset:0;background:#070d25;opacity:calc(var(--deep)*.65);transition:opacity .8s}
+.rays{position:absolute;inset:-15%;background:repeating-conic-gradient(from 153deg at 80% -40%,transparent 0 6deg,#bcf7d80b 7deg 8deg,transparent 10deg 14deg);mask-image:linear-gradient(black,transparent 85%)}
+.reef{position:absolute;bottom:0;width:100%;height:min(40vh,330px);fill:#062735}.current{position:absolute;inset:0}.current i{position:absolute;left:var(--x);bottom:-18px;width:var(--size);aspect-ratio:1;border:1px solid #b9eade66;border-radius:50%;box-shadow:inset 1px 1px 1px #d7f8ec55;animation:rise var(--speed) linear var(--delay) infinite}
+.school{position:absolute;left:70%;top:24%;color:#95c8b570;animation:swim 16s ease-in-out infinite alternate}.school i{position:absolute;width:24px;height:9px;background:currentColor;border-radius:80% 35% 50% 50%;transform:rotate(-10deg)}.school i:after{content:'';position:absolute;left:98%;border:5px solid transparent;border-right-color:currentColor;transform:translateX(-48%)}.school i:nth-child(2){left:45px;top:15px;scale:.8}.school i:nth-child(3){left:22px;top:30px;scale:.7}
+main{width:min(86%,980px);min-height:100svh;margin:auto;display:flex;flex-direction:column} header,footer,.strip,.time{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer,.kicker,.strip,.time,label,figcaption,#tier{font:600 .74rem/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em}header{padding:24px 0 16px;border-bottom:1px solid var(--line)}.club{color:var(--foam)}header,.kicker,footer,figcaption{color:var(--mint)}.club::before,.kicker::before{content:'✧';color:var(--pink);margin-right:.7em}
+article{flex:1;display:grid;align-items:center;padding:clamp(30px,5vh,65px) 0;overflow-wrap:anywhere}section{width:min(100%,34rem);margin-inline:auto}#intro{width:100%;position:relative}h1,h2,.lead{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(5rem,9.6vw,9rem);letter-spacing:-.077em;line-height:.8;margin:.22em 0 .24em}h1 i{color:var(--pink)}figure{position:absolute;width:48%;right:0;top:50%;transform:translateY(-50%);text-align:center;margin:0}figure svg{display:block;width:100%}figcaption{font-size:.64rem}.coupe{animation:bob 5s ease-in-out infinite alternate;transform-origin:center}
+h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.07;letter-spacing:-.045em;margin:12px 0 24px}.lead{font-size:clamp(1.35rem,2.5vw,1.72rem);line-height:1.25;max-width:26ch;margin:16px 0}.rules{max-width:min(45%,46ch);font-size:.95rem;margin:20px 0;color:#dcf2e8}.rules b{color:var(--foam)}
+button,input{font:inherit;min-height:48px;border-radius:4px;width:100%;padding:10px 17px}button{cursor:pointer;background:var(--pink);color:#361d2c;border:1px solid transparent;font-weight:700}button:hover{background:#ffdac7}#start{width:min(100%,18rem)}.quiet{color:var(--mint);background:transparent;border:0;text-decoration:underline}.quiet:hover{background:#bceedd10}:focus-visible{outline:3px solid #fff3b5;outline-offset:3px}
+.strip{padding:9px 0;border-block:1px solid var(--line);color:var(--mint)}#theme{margin:26px 0 0}.time b{color:var(--pink)}progress{display:block;width:100%;height:6px;margin:5px 0 18px;appearance:none;background:#204855;border:0}progress::-webkit-progress-bar{background:#204855}progress::-webkit-progress-value{background:var(--pink)}progress::-moz-progress-bar{background:var(--pink)}input{display:block;background:#fff7e9;color:#302325;border:1px solid #faf4df;margin:6px 0}input::placeholder{color:#776f70}#feedback{min-height:1.5em;margin:4px 0 10px;color:var(--pink)}
+#tier{display:inline-block;border:1px solid var(--pink);border-radius:30px;color:var(--pink);padding:4px 11px;margin-top:19px;animation:surface .42s ease-out}#tier::before{content:'◇ ';}#award,#final{color:var(--pink)}ul,ol{padding:0;list-style:none;margin:0 0 18px}li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 4px;border-bottom:1px dotted var(--line)}li strong{white-space:nowrap;font:600 .84rem ui-monospace,monospace}li small{display:block;color:var(--mint)}
+footer{padding:16px 0 22px;border-top:1px solid var(--line);font-size:.67rem}
+#hud{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem;align-items:center;padding:max(.6rem,env(safe-area-inset-top)) .75rem .6rem;background:#092e39;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;pointer-events:none}
+#hud b{display:block;text-transform:none;color:var(--foam);font-size:1.15rem;letter-spacing:0;line-height:1.2}#hud span:last-child{text-align:right}#hud #score{color:var(--pink)}#round{color:var(--foam);text-align:center}
+#depth-scale{position:fixed;z-index:3;pointer-events:none;left:clamp(2px,1vw,20px);top:22%;height:56%;width:clamp(6px,1vw,14px);border-left:1px solid var(--mint);border-bottom:1px solid var(--mint);background:repeating-linear-gradient(to bottom,var(--mint) 0 1px,transparent 1px calc(100% / 14))}
+#depth-marker{position:absolute;left:-2px;width:0;height:0;border-block:4px solid transparent;border-left:9px solid var(--pink);transform:translateY(-50%);filter:drop-shadow(0 1px 1px #082731)}
+html{scroll-padding-top:5rem}
+/* The camera tracks the diver; the illustrated water column passes behind it. */
+#dive{position:fixed;inset:0;width:100%;z-index:2;overflow:hidden;isolation:isolate;background:#10263d;--ease:cubic-bezier(.46,.06,.24,1)}
+.water-column{position:absolute;inset:0 0 auto;height:365vh;background:radial-gradient(ellipse 85% 24% at 22% -3%,#a7dbc7,transparent),linear-gradient(#418e91,#156775 22%,#144558 44%,#172e49 65%,#11182f 86%,#0a1022);animation:track-depth var(--duration) var(--ease) both}
+.water-column::before{content:'';position:absolute;inset:0 0 75%;background:repeating-conic-gradient(from 163deg at 24% -28%,transparent 0 7deg,#c0f7d910 8deg 10deg,transparent 13deg 16deg);mask-image:linear-gradient(#000,transparent)}
+.depth-line,.transect{font:600 .66rem/1.4 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase}
+.depth-line{position:absolute;top:var(--at);left:0;padding:.45rem 0 0 3vw;width:31%;border-top:1px dotted #addfcd88;color:#d7f4e3}.depth-line:nth-child(even){left:auto;right:0;padding: .45rem 3vw 0 0;text-align:right}
+.kelp-fringe,.drifters{position:absolute;width:clamp(84px,16vw,210px)}.kelp-fringe{left:-2%;top:28%;fill:#123f49}.drifters{right:4%;top:58%;color:#b9b7d7}
+.sea-snow{position:absolute;inset:0 0 -320vh;opacity:.58;background:radial-gradient(circle at 17px 53px,#c8eace 1px,transparent 2px) 0 0/137px 163px,radial-gradient(ellipse at 36px 21px,#a6cfc6 1px,transparent 3px) 0 0/229px 211px;animation:near-current var(--duration) var(--ease) both}
+
+.dive-subject{position:absolute;top:34%;left:10%;width:80%;text-align:center;animation:follow-diver var(--duration) var(--ease) both}.diver{display:block;width:clamp(108px,15vw,185px);margin:auto;filter:drop-shadow(0 5px 8px #04152366)}.dive-subject .kicker{color:#d4f5e4}.dive-subject h2{width:fit-content;max-width:100%;margin:.3em auto;padding:.1em .3em;text-shadow:0 2px 8px #0c2635}.dive-subject h2:focus{outline:none}
+@keyframes track-depth{from{transform:translateY(0)}to{transform:translateY(calc(-1 * var(--travel)))}}
+@keyframes near-current{to{transform:translateY(calc(-1.22 * var(--travel)))}}
+@keyframes follow-diver{from{transform:translate(-4%,-3vh)}to{transform:translate(3%,5vh)}}
+@keyframes rise{to{transform:translate(26px,-110vh)}}@keyframes bob{to{transform:translateY(-7px) rotate(2deg)}}@keyframes swim{to{transform:translate(-23vw,7vh)}}@keyframes surface{from{opacity:0;transform:translateY(12px)}}@media(max-width:680px){main{width:89%}header{padding-top:16px;font-size:.64rem}article{padding:28px 0}.rules{max-width:44ch}#intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;column-gap:8px}#intro>:not(h1,figure){grid-column:1/-1}figure{position:static;width:100%;transform:none}figcaption{font-size:.52rem;letter-spacing:.03em}h1{font-size:clamp(2.9rem,13.7vw,5.8rem)}#intro .lead{max-width:27ch}#start{width:100%}.school{top:13%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.current i{bottom:var(--x)}}
+</style></head>
+<body><div class="water" aria-hidden="true"><div class="rays"></div><div class="current" id="bubbles"></div><svg class="reef" viewBox="0 0 1200 320" preserveAspectRatio="none"><defs><path id="kelp" d="M0 320Q23 260 1 208Q-18 167 0 122Q-8 173 13 202Q45 257 15 320ZM8 320Q-15 277 -42 259Q-66 241 -58 210Q-56 238 -34 249Q0 260 10 281ZM12 320Q40 281 56 246Q66 221 61 188Q81 222 69 251Q55 287 26 320Z"/></defs><use href="#kelp" x="58"/><use href="#kelp" transform="translate(145 115) scale(.65)"/><use href="#kelp" transform="translate(1090 -70) scale(1.38)"/><use href="#kelp" x="1170"/><path d="M0 276Q106 257 204 316T530 338Q821 341 974 300T1200 279V320H0Z"/></svg><div class="school"><i></i><i></i><i></i></div></div>
+<main><header id="mast"><span>Dive log</span><span>House deck / 01</span></header>
+<header id="hud" aria-label="Dive instruments" hidden><span>Depth <b id="depth">0 m</b></span><span id="round"></span><span>Score <b id="score">0</b></span></header>
+<div id="depth-scale" aria-hidden="true" hidden><i id="depth-marker"></i></div>
+<article><section id="intro"><h1>Casey’s<br><i>Krill</i></h1>
+<figure aria-hidden="true"><svg viewBox="0 0 360 350" fill="none"><defs><linearGradient id="glass" x2=".6" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffd4ab"/><stop offset=".45" stop-color="#dd988f"/><stop offset="1" stop-color="#733b59"/></linearGradient><radialGradient id="pearl" cx=".35" cy=".25" r=".8"><stop stop-color="#fffde2"/><stop offset=".4" stop-color="#ffdbbd"/><stop offset=".8" stop-color="#bc839e"/><stop offset="1" stop-color="#69506c"/></radialGradient></defs>
+<g stroke="#a6e6d6" opacity=".45"><circle cx="180" cy="165" r="139" stroke-dasharray="1 7"/><path d="M28 165h16m272 0h16M180 14v16m0 271v16"/></g>
+<g class="coupe"><path d="M66 137Q63 120 78 118Q83 101 98 106Q110 85 131 98Q150 73 175 94Q199 71 221 96Q247 84 261 106Q279 99 285 118Q302 118 294 140Q268 201 192 223L190 251Q188 276 219 283Q233 289 220 293Q179 305 139 293Q126 288 144 282Q173 273 172 251L170 223Q96 204 66 137Z" fill="url(#glass)" stroke="#ffdcbe" stroke-width="2.5"/>
+<g stroke="#6c354b" opacity=".72" stroke-width="2"><path d="M77 120Q104 184 175 217M98 108Q120 179 177 216M131 100Q143 181 180 216M175 96L182 215M221 99Q210 180 185 216M261 108Q237 178 188 216M284 120Q253 184 190 217"/></g><path d="M66 134Q174 185 294 134Q259 201 184 219Q105 202 66 134Z" fill="#e4a19e" fill-opacity=".43" stroke="#ffe4c0" stroke-width="2"/><path d="M143 287Q179 296 216 287M181 232v26" stroke="#ffdec6" stroke-width="3"/><circle cx="189" cy="134" r="22" fill="url(#pearl)"/><g fill="url(#pearl)"><circle cx="161" cy="78" r="8"/><circle cx="185" cy="48" r="5"/><circle cx="166" cy="29" r="2"/></g></g></svg><figcaption>Fig. 01 &nbsp; / &nbsp; The pearl coupe</figcaption></figure>
+<p class="lead">How deep will your guess go?</p><div class="rules"><b>Seven rounds. 25 seconds each.</b><br>Type a guess and send it underwater. Rarer picks earn more points. A miss? Guess again before time runs out.</div><button id="start">Start the game</button></section>
+<section id="play" hidden><p class="kicker" id="theme"></p><h2 id="prompt" tabindex="-1"></h2><p id="reading">Take a moment to read. The clock starts shortly.</p>
+<div id="controls" hidden><div class="time"><span>Time left</span><b id="left" role="timer"></b></div><progress id="meter" max="25" value="25" aria-label="Seconds remaining"></progress>
+<form><label for="guess">Your answer</label><input id="guess" type="text" maxlength="120" autocomplete="off" enterkeyhint="go" aria-describedby="prompt feedback" placeholder="Take a guess…"><p id="feedback" role="status"></p><button>Dive</button></form><button class="quiet" id="skip">Skip round</button></div></section>
+<section id="dive" hidden>
+  <div class="water-column" aria-hidden="true">
+    <div class="depth-line" style="--at:12%">Sunlit water</div>
+    <div class="depth-line" style="--at:33%">Kelp fringe</div>
+    <div class="depth-line" style="--at:53%">Fading light</div>
+    <div class="depth-line" style="--at:76%">Midnight water</div>
+    <svg class="kelp-fringe" viewBox="0 0 220 250"><use href="#kelp" transform="translate(63 -70)"/><use href="#kelp" transform="translate(120 25) scale(.7)"/></svg>
+    <svg class="drifters" viewBox="0 0 160 120" fill="none" stroke="currentColor"><defs><g id="bell"><path d="M0 27C1 -8 42 -9 45 24Q39 29 34 24Q29 32 22 26Q15 32 11 26Q6 32 0 27Z" fill="currentColor" fill-opacity=".24"/><path d="M8 30q7 13 1 21t2 17m10-37q10 11 4 24t4 21m6-47q-3 12 5 18t3 17"/></g></defs><use href="#bell" transform="translate(18 32) rotate(-12)"/><use href="#bell" transform="translate(100 15) scale(.56) rotate(13)"/></svg>
+  </div>
+  <div class="sea-snow" aria-hidden="true"></div>
+
+  <div class="dive-subject">
+    <svg class="diver" aria-hidden="true" viewBox="0 0 156 108" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g fill="#b5e3d6" fill-opacity=".14" stroke="#c6ecdf"><circle cx="112" cy="8" r="3"/><circle cx="120" cy="19" r="2"/><circle cx="115" cy="28" r="1"/></g>
+      <g transform="rotate(25 78 60)"><path d="M82 62L62 71 43 61 27 65M84 69L66 82 47 77 31 86" stroke="#173a47" stroke-width="8"/><path d="M45 60L22 60 5 69 29 69ZM46 77L29 80 14 93 33 89Z" fill="#ffbea1" stroke="#663f47"/><path d="M62 60Q64 43 83 43L98 49 95 66Q79 76 65 71Z" fill="#477b80" stroke="#d7d8b2" stroke-width="2"/><rect x="63" y="36" width="34" height="10" rx="5" fill="#a8cabc" stroke="#214651"/><path d="M91 60l10 13 16 -1" stroke="#ffbf9e" stroke-width="6"/><circle cx="104" cy="48" r="16" fill="#cf8c72" stroke="#ffdfb6" stroke-width="2"/><path d="M103 40q7-5 16 1l1 9-14 3q-7-5-3-13Z" fill="#143a4d" stroke="#ffe6c2" stroke-width="2"/><path d="M108 42l5-1" stroke="#b4ede1" stroke-width="2"/></g>
+    </svg>
+    <div class="kicker">Into the blue</div><h2 id="sinking" tabindex="-1"></h2>
+  </div>
+</section>
+<section id="result" hidden><div class="kicker">Landing log</div><div id="tier"></div><h2 id="outcome" tabindex="-1"></h2><p class="lead" id="award"></p><button id="next"></button></section>
+<section id="card" hidden><div class="kicker">Dive log / complete</div><h2 tabindex="-1" id="card-title">Your dive recap</h2><p class="lead" id="final"></p><ol id="ledger"></ol><button id="replay">Play again</button></section><noscript>This game needs JavaScript turned on.</noscript></article>
+<footer><span>Casey’s Krill</span><span>Private house deck</span></footer></main><script type="application/json" id="deck">[{"title":"One more in Lincoln Park","prompt":"Name a bar, pub or blues club in Chicago’s Lincoln Park.","answers":[{"label":"Delilah’s","aliases":["Delilah","Delilah's Chicago"],"tier":"Schooler"},{"label":"Kingston Mines","aliases":["Kingston Mines Blues Club","Kingston Mines Chicago"],"tier":"Schooler"},{"label":"The J. Parker","aliases":["J Parker","Hotel Lincoln rooftop"],"tier":"Rare"},{"label":"The Galway Arms","aliases":["Galway Arms","Galway"],"tier":"Deep Cut"},{"label":"Red Lion Pub","aliases":["The Red Lion Pub","Red Lion","The Red Lion"],"tier":"Deep Cut"},{"label":"Local Option","aliases":["The Local Option","Local Option Bierwerker"],"tier":"Deep Cut"},{"label":"Lincoln Station","aliases":["Lincoln Station Bar"],"tier":"Deep Cut"},{"label":"Broken Barrel Bar","aliases":["Broken Barrel","The Broken Barrel Bar"],"tier":"Deep Cut"},{"label":"Gaslight","aliases":["Gaslight Bar","Gaslight Bar and Grille"],"tier":"Deep Cut"},{"label":"King of Cups","aliases":["King of Cups Chicago"],"tier":"Deep Cut"},{"label":"The Albion Manor","aliases":["Albion Manor","The Albion"],"tier":"Deep Cut"},{"label":"Kibbitznest Books, Brews & Blarney","aliases":["Kibbitznest","Kibbitznest Books Brews and Blarney","Kibitz Nest"],"tier":"One in a Krillion"},{"label":"Prost","aliases":["Prost Chicago","Prost Beer Hall"],"tier":"Deep Cut"},{"label":"Beck’s","aliases":["Beck's Chicago","Beck's on Clybourn"],"tier":"Deep Cut"},{"label":"Parlay Lincoln Park","aliases":["Parlay"],"tier":"Deep Cut"},{"label":"Brando’s Lincoln Park","aliases":["Brando's","Brando's Speakeasy Lincoln Park"],"tier":"Deep Cut"},{"label":"Verve Wine","aliases":["Verve Wine Chicago"],"tier":"Deep Cut"},{"label":"Marquee Lounge","tier":"Rare","aliases":["Marquee"]},{"label":"Glascott’s Saloon","tier":"Schooler","aliases":["Glasscotts","Glascotts","Glascotts Groggery"]},{"label":"Hook & Ladder","tier":"Rare","aliases":["Hook and Ladder"]},{"label":"Halligan Bar","tier":"Rare","aliases":["Halligans","Halligan"]},{"label":"The Store","tier":"Deep Cut","aliases":["Store"]}]},{"title":"Study spots in Ann Arbor","prompt":"Name an Ann Arbor library, campus study space or café.","answers":[{"label":"UGLi","aliases":["the Ugli","Shapiro","Shapiro Undergraduate Library","undergrad library","Ugly","Shapiro Library"],"tier":"Plankton"},{"label":"Hatcher Graduate Library","aliases":["Hatcher","the Grad","Grad Library","Hatcher Library"],"tier":"Rare"},{"label":"Law Library","aliases":["Law Reading Room","law lib","legal research building","law school library"],"tier":"Rare"},{"label":"Michigan Union","aliases":["the Union","Union","Union Study Lounge"],"tier":"Deep Cut"},{"label":"Ross Winter Garden","aliases":["Ross","Winter Garden","Ross School of Business"],"tier":"Deep Cut"},{"label":"Sweetwaters","aliases":["Sweetwaters Coffee and Tea"],"tier":"Deep Cut"},{"label":"RoosRoast","aliases":["RoosRoast Coffee"],"tier":"Deep Cut"},{"label":"LSA Building","aliases":["LSA"],"tier":"Deep Cut"},{"label":"Taubman Health Sciences Library","aliases":["Taubman","THSL","Tobman Health Science Library","Taubman Health Science Library"],"tier":"One in a Krillion"},{"label":"Fine Arts Library","aliases":["Tappan Hall","Tappan"],"tier":"Deep Cut"},{"label":"Comet Coffee","aliases":["Comet"],"tier":"Deep Cut"},{"label":"Lab Cafe","aliases":["Lab"],"tier":"Deep Cut"},{"label":"Misfit Coffee","aliases":["Misfit"],"tier":"Deep Cut"},{"label":"Shinola Café","aliases":["Shinola"],"tier":"Deep Cut"},{"label":"Blau Hall","tier":"Deep Cut","aliases":["Blau","Jeff T Blau Hall"]},{"label":"School of Social Work","tier":"Deep Cut","aliases":["SSW","School of Social Work Building"]},{"label":"Michigan League","tier":"Rare","aliases":["the League","League"]},{"label":"East Hall","tier":"Rare","aliases":[]},{"label":"Angell Hall","tier":"Schooler","aliases":["Angel Hall","Angell"]}]},{"title":"Bikini Bottom roll call","prompt":"Name a character from the SpongeBob SquarePants TV series.","answers":[{"label":"SpongeBob SquarePants","aliases":["SpongeBob"],"tier":"Plankton"},{"label":"Patrick Star","aliases":["Patrick"],"tier":"Plankton"},{"label":"Squidward Tentacles","aliases":["Squidward"],"tier":"Plankton"},{"label":"Mr. Krabs","aliases":["Eugene H. Krabs","Eugene Krabs","Mister Krabs"],"tier":"Plankton"},{"label":"Sandy Cheeks","aliases":["Sandy","Sandra Cheeks"],"tier":"Plankton"},{"label":"Pearl Krabs","aliases":["Pearl"],"tier":"Plankton"},{"label":"Gary the Snail","aliases":["Gary","Garold Wilson Jr."],"tier":"Plankton"},{"label":"Mrs. Puff","aliases":["Penelope Puff"],"tier":"Plankton"},{"label":"Sheldon J. Plankton","aliases":["Plankton","Sheldon Plankton"],"tier":"Plankton"},{"label":"Karen Plankton","aliases":["Karen","Plankton's computer wife"],"tier":"Plankton"},{"label":"Flying Dutchman","aliases":["the Flying Dutchman","Dutchman"],"tier":"Too Clever"},{"label":"Larry the Lobster","aliases":["Larry","Larry Lobster"],"tier":"Too Clever"},{"label":"Bubble Bass","aliases":["the pickles guy"],"tier":"Schooler"},{"label":"Man Ray","aliases":["the villain Man Ray"],"tier":"Schooler"},{"label":"Bubble Buddy","aliases":["the bubble buddy"],"tier":"Schooler"},{"label":"Fred","aliases":["my leg","my leg guy","the my leg fish"],"tier":"Schooler"},{"label":"Old Man Jenkins","aliases":["Jenkins","old Jenkins"],"tier":"Schooler"},{"label":"Dirty Bubble","aliases":["the Dirty Bubble","Clean Bubble","the Clean Bubble"],"tier":"Schooler"},{"label":"Spot","aliases":["Plankton's pet","Spot the amoeba"],"tier":"Rare"},{"label":"Cuddle E. Hugs","aliases":["Cuddly Hugs","Cuddle Hugs"],"tier":"Deep Cut"},{"label":"Lighthouse Louie","aliases":["Lighthouse Louis","Louie"],"tier":"Deep Cut"},{"label":"Mermaid Man","aliases":["Ernie"],"tier":"Too Clever"},{"label":"Barnacle Boy","aliases":["Tim"],"tier":"Too Clever"},{"label":"Patchy the Pirate","aliases":["Patchy"],"tier":"Too Clever"},{"label":"DoodleBob","aliases":[],"tier":"Too Clever"},{"label":"King Neptune","aliases":["Neptune"],"tier":"Schooler"},{"label":"Potty the Parrot","aliases":["Potty","Patchy's parrot"],"tier":"Schooler"},{"label":"French Narrator","aliases":["the French narrator"],"tier":"Schooler"},{"label":"Grandma SquarePants","aliases":["SpongeBob's grandma"],"tier":"Schooler"},{"label":"Flats the Flounder","aliases":["Flats"],"tier":"Schooler"},{"label":"Tom","aliases":["Chocolate guy","the chocolate fish"],"tier":"Schooler"},{"label":"Nosferatu","aliases":["the vampire from Graveyard Shift"],"tier":"Schooler"},{"label":"Perch Perkins","aliases":["Perch"],"tier":"Rare"},{"label":"Harold SquarePants","aliases":["SpongeBob's dad"],"tier":"Rare"},{"label":"Margaret SquarePants","aliases":["SpongeBob's mom"],"tier":"Rare"},{"label":"Mama Krabs","aliases":["Mr. Krabs' mother"],"tier":"Rare"},{"label":"Mrs. Tentacles","aliases":["Squidward's mom"],"tier":"Rare"},{"label":"Hans","aliases":["the live action hand"],"tier":"Rare"},{"label":"Realistic Fish Head","aliases":["the realistic fish head"],"tier":"Rare"},{"label":"Stanley S. SquarePants","aliases":["Stanley SquarePants","Stanley"],"tier":"Rare"},{"label":"Squidina Star","aliases":["Squidina"],"tier":"Rare"},{"label":"SpongeBuck SquarePants","aliases":["SpongeBuck"],"tier":"Rare"},{"label":"Rube Goldfish","aliases":["Rube"],"tier":"Rare"},{"label":"Lady Upturn","aliases":["Ms. Mildred"],"tier":"Rare"},{"label":"Don the Whale","aliases":["Don"],"tier":"Rare"},{"label":"Reg","aliases":["Salty Spitoon bouncer"],"tier":"Rare"},{"label":"Smitty Werbenjägermanjensen","aliases":["Smitty Werbenman Jensen","Smitty"],"tier":"Deep Cut"},{"label":"Nicholas Withers","aliases":["House Fancy host"],"tier":"Deep Cut"},{"label":"Jack M. Crazyfish","aliases":["Jack Crazyfish"],"tier":"Deep Cut"},{"label":"Gene Scallop","aliases":["Gene the food critic"],"tier":"Deep Cut"},{"label":"Johnny Krill","aliases":["Johnny the Krill"],"tier":"Deep Cut"},{"label":"Grubby Grouper","aliases":["Grubby"],"tier":"Deep Cut"},{"label":"Administrator Flotsam","aliases":["Flotsam"],"tier":"Deep Cut"},{"label":"Dougie Williams","aliases":["Dougie the clown"],"tier":"Deep Cut"},{"label":"Bob Preflumster","aliases":["Preflumster"],"tier":"Deep Cut"},{"label":"Horace A. Whopper","aliases":["Judge Whopper"],"tier":"Deep Cut"},{"label":"Fredrick T. Nitpik","aliases":["Fredrick Nitpik"],"tier":"Deep Cut"},{"label":"SpongeTron","aliases":[],"tier":"Deep Cut"},{"label":"Janet","aliases":["Patrick's fake mom"],"tier":"Deep Cut"},{"label":"Marty","aliases":["Patrick's fake dad"],"tier":"Deep Cut"},{"label":"Hash-Slinging Slasher","aliases":["the Hash-Slinging Slasher"],"tier":"One in a Krillion"}]},{"title":"One scoop, no samples","prompt":"Name an ice cream flavor.","answers":[{"label":"Vanilla","aliases":["vanilla bean","French vanilla","vanilla ice cream"],"tier":"Plankton"},{"label":"Chocolate","aliases":["Belgian chocolate","plain chocolate","chocolate ice cream"],"tier":"Plankton"},{"label":"Strawberry","aliases":["strawberry ice cream"],"tier":"Plankton"},{"label":"Cookies and cream","aliases":["cookies & cream","cookies n cream","Oreo","cookies and cream ice cream"],"tier":"Plankton"},{"label":"Mint chocolate chip","aliases":["mint chip","chocolate chip mint","mint choc chip","mint chocolate chip ice cream"],"tier":"Plankton"},{"label":"Chocolate chip cookie dough","aliases":["cookie dough","choc chip cookie dough","chocolate chip cookie dough ice cream"],"tier":"Plankton"},{"label":"Rocky road","aliases":["rocky road ice cream"],"tier":"Too Clever"},{"label":"Butter pecan","aliases":["buttered pecan","butter pecan ice cream"],"tier":"Too Clever"},{"label":"Pistachio","aliases":["pistachio nut","pistachio ice cream"],"tier":"Too Clever"},{"label":"Coffee","aliases":["coffee ice cream"],"tier":"Too Clever"},{"label":"Chocolate chip","aliases":["vanilla chocolate chip","choc chip","chocolate chip ice cream"],"tier":"Plankton"},{"label":"Dulce de leche","aliases":["dulce de leche ice cream"],"tier":"Schooler"},{"label":"Rum raisin","aliases":["rum and raisin","rum raisins","rum raisin ice cream"],"tier":"Schooler"},{"label":"Pineapple coconut","aliases":["coconut pineapple","pineapple coconut ice cream"],"tier":"Rare"},{"label":"Peppermint bark","aliases":["peppermint bark ice cream"],"tier":"Rare"},{"label":"White chocolate raspberry truffle","aliases":["white choc raspberry truffle","white chocolate raspberry truffle ice cream"],"tier":"Deep Cut"},{"label":"Moose Tracks","aliases":["original moose tracks","vanilla moose tracks","moose tracks ice cream"],"tier":"Too Clever"},{"label":"Birthday Cake","aliases":["birthday cake batter","birthday cake ice cream"],"tier":"Too Clever"},{"label":"Cotton Candy","aliases":["cotton candy ice cream"],"tier":"Too Clever"},{"label":"Peach","aliases":["peach ice cream"],"tier":"Too Clever"},{"label":"Black Cherry","aliases":["black cherry ice cream"],"tier":"Too Clever"},{"label":"Strawberry Cheesecake","aliases":["strawberry cheesecake ice cream"],"tier":"Too Clever"},{"label":"Peanut Butter Cup","aliases":["peanut butter cup ice cream"],"tier":"Too Clever"},{"label":"Raspberry","aliases":["raspberry ice cream"],"tier":"Too Clever"},{"label":"Coconut","aliases":["coconut ice cream"],"tier":"Too Clever"},{"label":"Maple Walnut","aliases":["maple walnut ice cream"],"tier":"Schooler"},{"label":"Chocolate Marshmallow","aliases":["chocolate marshmallow ice cream"],"tier":"Schooler"},{"label":"Banana Pudding","aliases":["banana pudding ice cream"],"tier":"Schooler"},{"label":"Blueberry Cheesecake","aliases":["blueberry cheesecake ice cream"],"tier":"Schooler"},{"label":"Key Lime Pie","aliases":["key lime pie ice cream"],"tier":"Schooler"},{"label":"Pumpkin","aliases":["pumpkin ice cream"],"tier":"Schooler"},{"label":"Egg Nog","aliases":["egg nog ice cream"],"tier":"Schooler"},{"label":"Blue Moon","aliases":["blue moon ice cream"],"tier":"Schooler"},{"label":"Superman","aliases":["superman swirl","superman ice cream"],"tier":"Schooler"},{"label":"Peppermint Stick","aliases":["peppermint stick ice cream"],"tier":"Schooler"},{"label":"Graham Central Station","aliases":["graham central station ice cream"],"tier":"Rare"},{"label":"Whitehouse Cherry","aliases":["whitehouse cherry ice cream"],"tier":"Rare"},{"label":"Deep Dish Apple Pie","aliases":["deep dish apple pie ice cream"],"tier":"Rare"},{"label":"Coconut Chocolate Almond","aliases":["coconut chocolate almond ice cream"],"tier":"Rare"},{"label":"Pretzel Sundae","aliases":["pretzel sundae ice cream"],"tier":"Rare"},{"label":"Lemon Bar","aliases":["lemon bar ice cream"],"tier":"Rare"},{"label":"Praline Pecan","aliases":["praline pecan ice cream"],"tier":"Rare"},{"label":"Midnight Caramel River","aliases":["midnight caramel river ice cream"],"tier":"Deep Cut"},{"label":"Roadrunner Raspberry","aliases":["roadrunner raspberry ice cream"],"tier":"Deep Cut"},{"label":"Tipsy Peach","aliases":["tipsy peach ice cream"],"tier":"Deep Cut"},{"label":"Brookie Dough Blast","aliases":["brookie dough blast ice cream"],"tier":"Deep Cut"},{"label":"Chocolate Fudge Brownie","aliases":["chocolate fudge brownie ice cream"],"tier":"Too Clever"},{"label":"Salty Caramel","aliases":["salted caramel","sea salt caramel","salty caramel ice cream"],"tier":"Too Clever"},{"label":"Bananas Foster","aliases":["bananas foster ice cream"],"tier":"Schooler"},{"label":"Caramel Apple","aliases":["caramel apple ice cream"],"tier":"Schooler"},{"label":"Tiramisu","aliases":["tiramisu ice cream"],"tier":"Schooler"},{"label":"Gingerbread","aliases":["gingerbread ice cream"],"tier":"Schooler"},{"label":"Chai","aliases":["chai ice cream"],"tier":"Schooler"},{"label":"Campfire S'mores","aliases":["smores","campfire s'mores ice cream"],"tier":"Schooler"},{"label":"Cereal & Honeycomb","aliases":["cereal and honeycomb","cereal & honeycomb ice cream"],"tier":"Rare"},{"label":"Blueberry Pancake","aliases":["blueberry pancakes","blueberry pancake ice cream"],"tier":"Rare"},{"label":"Apple Crumble","aliases":["apple crumble ice cream"],"tier":"Rare"},{"label":"Lemon Meringue Pie","aliases":["lemon meringue pie ice cream"],"tier":"Rare"},{"label":"Coffee Toffee","aliases":["coffee toffee ice cream"],"tier":"Rare"},{"label":"Cherry Cordial","aliases":["cherry cordial ice cream"],"tier":"Rare"},{"label":"Balsamic Strawberry","aliases":["balsamic strawberry ice cream"],"tier":"Rare"},{"label":"Fresh Basil","aliases":["fresh basil ice cream"],"tier":"Rare"},{"label":"Basil Peach Swirl","aliases":["basil peach swirl ice cream"],"tier":"Deep Cut"},{"label":"Butterfly Moon","aliases":["butterfly moon ice cream"],"tier":"Deep Cut"},{"label":"Cafe Diablo","aliases":["cafe diablo ice cream"],"tier":"Deep Cut"},{"label":"Brandy Old Fashioned","aliases":["brandy old fashioned ice cream"],"tier":"Deep Cut"},{"label":"Birch Beer","aliases":["birch beer ice cream"],"tier":"Deep Cut"},{"label":"Couch Potato","aliases":["couch potato ice cream"],"tier":"Deep Cut"},{"label":"Lavender Lemon Honey","aliases":["lavender lemon and honey","lavender lemon honey ice cream"],"tier":"Deep Cut"},{"label":"Vietnamese Cinnamon","aliases":["vietnamese cinnamon ice cream"],"tier":"Deep Cut"},{"label":"Snowball","aliases":["snowballs","snowball ice cream"],"tier":"One in a Krillion"}]},{"title":"Across the Highland Park line","prompt":"Which Illinois city or village shares a land border with Highland Park, not just a corner?","answers":[{"label":"Highwood","aliases":["City of Highwood","Highwood IL","Highwood Illinois"],"tier":"Plankton"},{"label":"Deerfield","aliases":["Village of Deerfield","Deerfield IL","Deerfield Illinois"],"tier":"Too Clever"},{"label":"Lake Forest","aliases":["City of Lake Forest","Lake Forest IL","Lake Forest Illinois"],"tier":"Schooler"},{"label":"Glencoe","aliases":["Village of Glencoe","Glencoe IL","Glencoe Illinois"],"tier":"Rare"},{"label":"Northbrook","aliases":["Village of Northbrook","Northbrook IL","Northbrook Illinois"],"tier":"Deep Cut"},{"label":"Bannockburn","aliases":["Village of Bannockburn","Bannockburn IL","Bannockburn Illinois"],"tier":"One in a Krillion"}]},{"title":"In the SLP clinic","prompt":"Name a diagnosis an SLP sees in speech, language, literacy, voice, cognition or swallowing care.","answers":[{"label":"Stuttering","aliases":["stammering","childhood onset fluency disorder","stutter"],"tier":"Too Clever"},{"label":"Aphasia","aliases":["expressive aphasia","receptive aphasia","Broca’s aphasia","Wernicke’s aphasia","global aphasia","anomic aphasia"],"tier":"Schooler"},{"label":"Dysphagia","aliases":["swallowing disorder","oropharyngeal dysphagia"],"tier":"Rare"},{"label":"Speech sound disorder","aliases":["SSD","articulation disorder","phonological disorder","lisp"],"tier":"Rare"},{"label":"Childhood apraxia of speech","aliases":["CAS","childhood apraxia"],"tier":"Deep Cut"},{"label":"Dysarthria","aliases":["motor speech disorder dysarthria","disart"],"tier":"Deep Cut"},{"label":"Developmental language disorder","aliases":["DLD","specific language impairment","language disorder"],"tier":"Deep Cut"},{"label":"Dysphonia","aliases":["voice disorder","muscle tension dysphonia"],"tier":"Deep Cut"},{"label":"Acquired apraxia of speech","aliases":["apraxia","apraxia of speech","AOS","verbal apraxia"],"tier":"Deep Cut"},{"label":"Cluttering","aliases":["cluttered speech"],"tier":"One in a Krillion"},{"label":"Social communication disorder","aliases":["pragmatic language disorder","social pragmatic communication disorder","SCD"],"tier":"Deep Cut"},{"label":"Resonance disorder","aliases":["hypernasality","hyponasality"],"tier":"Deep Cut"},{"label":"Selective mutism","aliases":["SM"],"tier":"Deep Cut"},{"label":"Alexia","aliases":["acquired reading disorder"],"tier":"Deep Cut"},{"label":"Agraphia","aliases":["acquired writing disorder"],"tier":"Deep Cut"},{"label":"Autism","tier":"Plankton","aliases":["ASD","autism spectrum disorder"]},{"label":"Dyslexia","tier":"Schooler","aliases":["developmental dyslexia"]},{"label":"Expressive language disorder","tier":"Rare","aliases":[]},{"label":"Receptive language disorder","tier":"Rare","aliases":[]},{"label":"Mixed receptive-expressive language disorder","tier":"Deep Cut","aliases":["mixed expressive receptive language disorder"]},{"label":"Vocal fold paralysis","tier":"Deep Cut","aliases":["vocal cord paralysis"]},{"label":"Parkinson’s disease","tier":"Rare","aliases":["Parkinsons","Parkinson"]},{"label":"Dementia","tier":"Schooler","aliases":[]}]},{"title":"Jonah’s teams","prompt":"Name a team Jonah is rooting for.","answers":[{"label":"Detroit Lions","aliases":["Lions"],"tier":"Plankton"},{"label":"Detroit Pistons","aliases":["Pistons"],"tier":"Plankton"},{"label":"Michigan Wolverines","aliases":["Ann Arbor Wolverines","Wolverines"],"tier":"Plankton"},{"label":"Camp Tamarack Color War","aliases":["Tamarack Color War"],"tier":"Deep Cut"},{"label":"Bloomfield Hills Middle School","aliases":["BHMS"],"tier":"Rare"},{"label":"Andover High School","aliases":["Andover"],"tier":"Rare"},{"label":"Bloomfield Hills High School","aliases":["BHHS"],"tier":"Schooler"},{"label":"Detroit Red Wings","aliases":["Red Wings"],"tier":"Too Clever"},{"label":"Motor City Cruise","aliases":["Cruise"],"tier":"One in a Krillion"}]}]</script><script>function key(text) {
+  return text.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
+}
+const pointsByTier = new Map([['Plankton',10],['Too Clever',15],['Schooler',30],
+                              ['Rare',60],['Deep Cut',85],['One in a Krillion',100]]);
+class Game {
+  constructor(deck) { this.deck = deck; this.phase = 'intro'; this.rows = []; }
+  start() { this.rows = []; this.index = 0; this.phase = 'reading'; }
+  open(now) { if (this.phase !== 'reading') return; this.phase = 'play'; this.deadline = now + 25000; }
+  get total() { return this.rows.reduce((sum, r) => sum + r.points, 0); }
+  tick(now) {
+    if (this.phase === 'play' && now >= this.deadline) this.finish('timeout', 'Time ran out', 0);
+  }
+  skip(now) {
+    this.tick(now);
+    if (this.phase === 'play') this.finish('skip', 'Skipped', 0);
+  }
+  next() {
+    if (this.phase !== 'result') return;
+    if (this.rows.length === this.deck.length) this.phase = 'card';
+    else { this.index++; this.phase = 'reading'; }
+  }
+  finish(kind, label, points) {
+    this.rows.push({kind, label, points}); this.phase = 'dive';
+  }
+  reveal() { if (this.phase === 'dive') this.phase = 'result'; }
+  guess(text, now) {
+    this.tick(now);
+    if (this.phase !== 'play') return;
+    const input = key(text);
+    const answer = this.deck[this.index].answers.find(a => [a.label, ...a.aliases].some(s => key(s) === input));
+    if (answer) this.finish('match', answer.label, pointsByTier.get(answer.tier));
+  }
+}
+function tier(result) {
+  if (result.kind !== 'match') return 'No catch';
+  return [...pointsByTier].find(([,points]) => result.points === points)[0];
+}
+if (typeof module !== 'undefined') module.exports = {Game, key, tier, pointsByTier};
+
+(() => {
+  const $ = id => document.getElementById(id);
+  const deck = JSON.parse($('deck').textContent);
+  const g = new Game(deck);
+  let interval;
+  const metersPerPoint = 10;
+  const maxDepth = deck.length * Math.max(...pointsByTier.values()) * metersPerPoint;
+  function setDepth(meters) {
+    $('depth').textContent = `${meters} m`;
+    $('depth-marker').style.top = `${100 * meters / maxDepth}%`;
+  }
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  for (let i=0; i<28; i++) {
+    const bubble = document.createElement('i');
+    bubble.style.cssText = `--x:${i*37%100}%;--size:${3+i%8}px;--speed:${9+i%7}s;--delay:-${i*1.73}s`;
+    $('bubbles').append(bubble);
+  }
+  function show(phase) {
+    for (const id of ['intro','dive','play','result','card']) $(id).hidden = phase !== id;
+    window.scrollTo(0,0);
+  }
+  function row(list, name, value, detail) {
+    const li = document.createElement('li');
+    const label = document.createElement('span'); label.textContent = name;
+    if (detail) { const sub = document.createElement('small'); sub.textContent = detail; label.append(sub); }
+    const number = document.createElement('strong'); number.textContent = value;
+    li.append(label,number); $(list).append(li); return li;
+  }
+  function tick() {
+    if (g.phase !== 'play') return;
+    const now = Date.now(); g.tick(now);
+    if (g.phase !== 'play') { render(); return; }
+    const s = Math.ceil((g.deadline-now)/1000);
+    $('left').textContent = `${s}s`; $('meter').value = s;
+  }
+  function render() {
+    clearInterval(interval);
+    const phase = g.phase;
+    const round = deck[g.index];
+    const active = ['reading','play','dive','result'].includes(phase);
+    $('hud').hidden = $('depth-scale').hidden = !active;
+    $('mast').hidden = active;
+    // The scorer has recorded the catch, but only landed points belong on the HUD.
+    const landed = phase === 'dive' ? g.total - g.rows[g.index].points : g.total;
+    if (active) {
+      $('round').textContent = `Question ${g.index+1} of ${deck.length}`;
+      $('score').textContent = landed;
+      setDepth(landed * metersPerPoint);
+    }
+    show(phase === 'reading' ? 'play' : phase);
+    if (phase === 'reading' || phase === 'play') {
+
+      $('theme').textContent = round.title; $('prompt').textContent = round.prompt;
+      $('reading').hidden = phase !== 'reading'; $('controls').hidden = phase !== 'play';
+      $('guess').value = ''; $('feedback').textContent = '';
+      if (phase === 'reading') {
+        $('prompt').focus();
+        const ready = () => { g.open(Date.now()); render(); };
+        if (motion.matches) ready(); else setTimeout(ready, 3000);
+      } else {
+        $('guess').focus(); interval = setInterval(tick,150); tick();
+      }
+    } else if (phase === 'dive') {
+      const r = g.rows[g.index];
+      const land = () => { g.reveal(); render(); };
+      document.body.style.setProperty('--deep', g.total/(100*deck.length));
+      if (motion.matches || !r.points) { land(); return; }
+      const duration = 1600 + 20 * r.points;
+      $('dive').style.setProperty('--duration', `${duration}ms`);
+      $('dive').style.setProperty('--travel', `${48 + 2.1 * r.points}vh`);
+      $('sinking').textContent = r.label; $('sinking').focus({preventScroll:true});
+      const start = performance.now();
+      interval = setInterval(() => {
+        const progress = Math.min(1, (performance.now() - start) / duration);
+        setDepth(Math.floor((landed + r.points * progress) * metersPerPoint));
+      }, 40);
+      setTimeout(land, duration);
+    } else if (phase === 'result') {
+      const r = g.rows[g.index];
+      $('tier').textContent = tier(r);
+
+      $('award').textContent = `+${r.points} points`;
+      $('outcome').textContent = r.label; $('outcome').focus();
+      $('next').textContent = g.rows.length === deck.length ? 'See recap' : 'Next round';
+    } else if (phase === 'card') {
+      $('final').textContent = `${g.total} points`; $('ledger').replaceChildren();
+      g.rows.forEach((r,i)=>row('ledger',`${i+1}. ${deck[i].title}`,`+${r.points}`,`${r.label} · ${tier(r)}`));
+      $('card-title').focus();
+    }
+  }
+  $('start').onclick = $('replay').onclick = () => {
+    $('ledger').replaceChildren(); document.body.style.setProperty('--deep',0);
+    g.start(); render();
+  };
+  $('skip').onclick = () => { g.skip(Date.now()); render(); };
+  $('next').onclick = () => { g.next(); render(); };
+  document.querySelector('form').onsubmit = e => {
+    e.preventDefault(); const box = $('guess'); g.guess(box.value,Date.now());
+    if (g.phase !== 'play') { render(); return; }
+    $('feedback').textContent = key(box.value) ? 'No match. Try again.' : 'Type an answer first.';
+    box.focus(); box.select();
+  };
+  document.addEventListener('visibilitychange',tick);
+})();
+</script></body></html>
