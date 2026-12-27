@@ -66,11 +66,39 @@
   flex-direction: row;
 }
 
+/* Sits at the bottom of the window on short pages, after the content on long ones. */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 70px);
+  min-height: calc(100dvh - 70px);
+}
+
 .privacy-note {
-  color: rgb(101, 101, 98);
-  font-size: 14px;
+  color: rgb(110, 108, 103);
+  font-size: 13px;
   line-height: 1.5;
-  margin: 72px 20px 24px 0;
+  margin-top: auto;
+  padding: 48px 20px 8px 0;
+}
+
+.privacy-note summary {
+  cursor: pointer;
+  display: inline-block;
+  list-style: none;
+  padding: 8px 0;
+}
+
+.privacy-note summary::-webkit-details-marker {
+  display: none;
+}
+
+.privacy-note summary:hover {
+  text-decoration: underline;
+}
+
+.privacy-note p {
+  margin: 0 0 8px;
 }
 
 .privacy-note a {
