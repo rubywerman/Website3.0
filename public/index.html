@@ -29,9 +29,17 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      // No analytics cookies in the EEA, UK or Switzerland. Ad features stay off everywhere.
+      gtag('consent', 'default', {
+        analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
+      });
+      gtag('consent', 'default', {
+        analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+      });
       gtag('js', new Date());
 
-      gtag('config', 'G-XWFWC2HNPS');
+      gtag('config', 'G-XWFWC2HNPS', { allow_google_signals: false, allow_ad_personalization_signals: false });
     </script>
     <title>Ruby Werman</title>
   </head>
