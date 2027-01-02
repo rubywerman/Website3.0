@@ -137,7 +137,10 @@ const pins = Object.entries(SPOTS).flatMap(([kind, list]) => list.map(({ name, n
   layer.append(pin);
   return pin;
 }));
-const WIDE = 32, TALL = 30;             // the room a sticker needs
+// The city's outline, as in make-map.py. Stickers stay on dry land.
+const SHORE = [[37.55, -122.51], [37.6, -122.497], [37.66, -122.497], [37.7, -122.502], [37.735, -122.506], [37.765, -122.511], [37.779, -122.5145], [37.7868, -122.507], [37.7885, -122.497], [37.7885, -122.49], [37.791, -122.485], [37.797, -122.4835], [37.8095, -122.478], [37.8095, -122.472], [37.806, -122.466], [37.8065, -122.456], [37.807, -122.445], [37.8065, -122.437], [37.809, -122.431], [37.807, -122.424], [37.809, -122.415], [37.8075, -122.406], [37.803, -122.4], [37.796, -122.394], [37.79, -122.388], [37.781, -122.387], [37.777, -122.391], [37.775, -122.385], [37.764, -122.383], [37.752, -122.382], [37.748, -122.372], [37.74, -122.374], [37.734, -122.364], [37.729, -122.357], [37.722, -122.368], [37.726, -122.379], [37.717, -122.383], [37.711, -122.378], [37.708, -122.389], [37.695, -122.392], [37.675, -122.38], [37.655, -122.39], [37.632, -122.373], [37.615, -122.355], [37.59, -122.34], [37.55, -122.3]].map(spot), INLAND = spot([37.757, -122.442]);
+const dry = (x, y) => SHORE.reduce((is, [a, b], i) => { const [c, d] = SHORE.at(i - 1); return (b > y) !== (d > y) && x < (c - a) * (y - b) / (d - b) + a ? !is : is; }, false);
+let WIDE = 32, TALL = 30;               // the room a sticker needs
 let kind = "all";
 function pick(pin) {
   for (const p of pins) {
@@ -175,7 +178,20 @@ addEventListener("click", (e) => { if (open && !e.target.closest("button, a, lab
 // Pins that would cover each other slide apart, just far enough to see them all.
 function spread() {
   const seen = pins.filter((p) => !p.hidden);
-  for (const p of seen) p.to = [left + p.at[0] * px, top + p.at[1] * px];
+  // All of them at once is a lot for a phone, so they're drawn smaller there, still in even pixels.
+  const s = kind === "all" && innerWidth <= 600 ? (devicePixelRatio >= 2.5 ? 4 / 3 : 1.5) : 2;
+  WIDE = s < 2 ? 15 * s : 32; TALL = s < 2 ? 14 * s : 30;
+  const w = WIDE * .36, h = TALL * .36;
+  layer.style.setProperty("--s", `${s}px`);
+  const ok = (x, y) => [[0, 0], [-w, 0], [w, 0], [0, -h], [0, h]].every(([a, b]) => dry((x + a - left) / px, (y + b - top) / px));
+  const ashore = (to) => {
+    const ix = left + INLAND[0] * px, iy = top + INLAND[1] * px;
+    for (let n = 0; n < 200 && !ok(to[0], to[1] - TALL / 2); n++) {
+      const dx = ix - to[0], dy = iy - to[1], far = Math.hypot(dx, dy) || 1;
+      to[0] += dx / far; to[1] += dy / far;
+    }
+  };
+  for (const p of seen) { p.to = [left + p.at[0] * px, top + p.at[1] * px + TALL / 2]; ashore(p.to); }
   for (let n = 0, moved = true; moved && n < 200; n++) {
     moved = false;
     seen.forEach(({ to: a }, i) => seen.slice(i + 1).forEach(({ to: b }) => {
@@ -184,7 +200,7 @@ function spread() {
       const axis = ox < oy ? 0 : 1, push = Math.min(ox, oy) / 2 * ((axis ? dy : dx) < 0 ? -1 : 1);
       a[axis] -= push; b[axis] += push; moved = true;
     }));
-    for (const { to } of seen) to[0] = Math.max(20, Math.min(innerWidth - 20, to[0]));     // and stay on screen
+    for (const { to } of seen) ashore(to);
   }
 }
 // An open label goes on whichever side of its pin covers the fewest other pins.
@@ -194,10 +210,10 @@ function label(pin) {
   const hits = (l, t, a, b, c, d) => l < c && l + w > a && t < d && t + h > b;
   const fit = (l) => Math.max(12, Math.min(innerWidth - 12 - w, l));
   const sides = [y + 6, y - TALL - 6 - h].flatMap((t) => [x - w / 2, x - 16, x + 16 - w].map((l) => [fit(l), t])).concat([[x + 22, y - (TALL + h) / 2], [x - 22 - w, y - (TALL + h) / 2]]);
-  const cost = ([l, t]) => pins.filter((p) => p !== pin && !p.hidden && hits(l, t, p.to[0] - 16, p.to[1] - TALL, p.to[0] + 16, p.to[1])).length
+  const cost = ([l, t]) => pins.filter((p) => p !== pin && !p.hidden && hits(l, t, p.to[0] - WIDE / 2, p.to[1] - TALL, p.to[0] + WIDE / 2, p.to[1])).length
     + (t < 12 || t + h > end - 8 || l < 12 || l + w > innerWidth - 12 ? 99 : 0) + (hits(l, t, m.left, m.top - 34, m.right, m.bottom) ? 50 : 0);
   const [l, t] = sides.reduce((a, b) => cost(b) < cost(a) ? b : a);
-  tag.style.left = `${Math.round(l - x + 17)}px`; tag.style.top = `${Math.round(t - y + TALL)}px`;
+  tag.style.left = `${Math.round(l - x + pin.offsetWidth / 2)}px`; tag.style.top = `${Math.round(t - y + pin.offsetHeight)}px`;
 }
 function place() {
   spread();

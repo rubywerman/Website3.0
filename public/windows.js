@@ -1,5 +1,7 @@
 // The footer buttons change the text on the water. The address after the # says which.
 (() => {
+const scene = document.getElementById("scene"), unit = () => scene.offsetWidth && document.documentElement.style.setProperty("--px", `${scene.offsetWidth / 480}px`);
+unit(); addEventListener("resize", unit); new ResizeObserver(unit).observe(scene);
 const desktop = document.getElementById("desktop"), buttons = [...document.querySelectorAll(".dock a")];
 const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids); return node; };
 

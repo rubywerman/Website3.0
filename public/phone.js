@@ -135,7 +135,7 @@ function lay() {
   if (side) { u = Math.max(.75, beside); x = right + (area.right - right - gap - W * u - keys) / 2; top = roof; end = area.bottom - gap; }
   else { [u, top, end] = above * 1.1 >= below ? [above, roof, box.top - soft] : [below, low + soft, area.bottom - gap]; u = Math.max(1, u); x = area.left + (area.width - W * u) / 2; }
   y = top + Math.max(0, (end - top - H * u) / 2);
-  window.fogStop = side ? x - 2 * px : Infinity;                  // the fog thins out before it gets to the phone: see fog.js
+  window.fogStop = on && side ? x - 2 * px : Infinity;                  // the fog thins out before it gets to the phone: see fog.js
   phone.style.setProperty("--u", `${u}px`);
   phone.style.setProperty("--fit", 80 * u / 300);                            // the player thinks it's 300 wide, so its buttons shrink along
   Object.assign(phone.style, { left: `${Math.round(x - area.left)}px`, top: `${Math.round(y - area.top)}px` });
