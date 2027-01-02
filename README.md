@@ -1,6 +1,9 @@
 # Deploying before I change my mind and redesign this again
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Plain HTML, CSS and JavaScript, with no build step. The whole site is in `public/`, and its text is in `public/content.js`.
+
+- `npm start` serves it at http://localhost:8000
+- `npm run deploy` publishes `public/` to rubywerman.me
 
 Inspired by https://www.danielhandler.com/. I love your books and your website. 
 
