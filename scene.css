@@ -1,0 +1,86 @@
+/* The Pac Heights version. Sits on top of style.css. */
+
+:root {
+  --glass: rgba(255, 246, 250, .82);   /* taskbar */
+  --petal: #fdf3f8;                    /* windows and menus */
+  --grey: var(--petal);
+  --line: #2a2653;
+  --scene: round(up, max(100vw, 160vh), 480px);   /* how wide the view is drawn */
+  --lift: 0px;                                      /* how far it sits above the bottom of the window */
+}
+/* On a phone the view is drawn bigger and sits on top of the footer, so there's less sky and the water is higher. */
+@media (max-width: 860px) and (max-aspect-ratio: 3/4) {
+  :root { --scene: round(205vh, 240px); --lift: 64px; }
+}
+@media (max-width: 860px) and (max-aspect-ratio: 3/4) and (min-resolution: 2.5dppx) { :root { --scene: round(205vh, 160px); } }
+
+/* The scene is 480 x 300 and only ever grows in whole steps, so pixels stay square. */
+body {
+  background: #6a7fca url("images/still-dusk.png") left 50% bottom var(--lift) / cover no-repeat;
+  background-size: var(--scene) auto;
+}
+
+body[data-time=morning] { background-image: url("images/still-morning.png"); }
+body[data-time=day] { background-image: url("images/still-day.png"); }
+body[data-time=golden] { background-image: url("images/still-golden.png"); }
+body[data-time=blue] { background-image: url("images/still-blue.png"); }
+body[data-time=night] { background-image: url("images/still-night.png"); }
+
+/* the moving copy, laid exactly over the still one */
+#scene {
+  position: fixed; z-index: -1; left: 50%; bottom: var(--lift); transform: translateX(-50%);
+  width: max(100vw, 160vh); width: var(--scene);
+  aspect-ratio: 480 / 300; image-rendering: pixelated; pointer-events: none;
+}
+
+.name {
+  position: absolute; left: 130px; right: 24px; top: 3vh; margin: 0;
+  color: #fff; text-align: center; white-space: nowrap; pointer-events: none; user-select: none; -webkit-user-select: none;
+  font: 400 clamp(72px, 16vw, 232px)/.9 "Jacquard 24", "Times New Roman", serif;
+  text-shadow: 3px 3px 0 rgba(42, 38, 83, .5), 4px 4px 0 rgba(42, 38, 83, 0); transition: text-shadow .8s;
+}
+
+body:is([data-time=morning], [data-time=day]) .name { text-shadow: 3px 3px 0 #6673ad, 4px 4px 0 #6673ad; }
+
+/* icons */
+.icons { position: relative; }
+.icons .folder span { color: #fff; background: rgba(42, 38, 83, .62); }
+.icons .folder:hover span, .icons .folder[aria-current] span { background: #fff; color: var(--line); }
+
+/* thin lines and light windows, so the view shows through */
+body { --raised: inset 0 0 0 1px var(--line); --sunken: inset 0 0 0 1px var(--line); }
+.window, .window:focus { padding: 1px; background: var(--petal); }
+.titlebar { background: #d9cdf0; border-bottom: 1px solid var(--line); }
+.active .titlebar { background: var(--pink); }
+.titlebar button, .taskbar button { background: rgba(255, 255, 255, .75); }
+.body { border-block: 1px solid var(--line); box-shadow: none; background: #fff; }
+.status span { box-shadow: none !important; }
+.taskbar { background: var(--glass); border-top: 1px solid var(--line); box-shadow: none; }
+.sky { position: relative; flex: none; margin-left: auto; }
+.clock canvas { width: 26px; height: 26px; image-rendering: pixelated; }
+
+/* the time-of-day dial: noon at the top, midnight at the bottom */
+.dial { position: absolute; right: 0; bottom: calc(100% + 10px); width: 208px; height: 208px; background: var(--petal); box-shadow: inset 0 0 0 1px var(--line); }
+.dial[hidden] { display: none; }
+.ring { position: absolute; inset: 12px; cursor: grab; touch-action: none; border-radius: 50%; }
+.ring:active { cursor: grabbing; }
+.taskbar .ring:focus-visible { outline: 1px dotted var(--line); outline-offset: 4px; background: none; }
+.ring canvas { display: block; width: 184px; height: 184px; image-rendering: pixelated; }
+.dial p { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; justify-items: center; font: 400 16px/20px var(--font-bitmap); color: var(--line); pointer-events: none; }
+.dial b { font-weight: 400; }
+.dial #now { pointer-events: auto; height: 26px; margin-top: 6px; padding: 0 10px; }
+.dial #now:hover { background: var(--pink); }
+.dial #now[disabled] { visibility: hidden; }
+.clock:hover { background: var(--pink); }
+.taskbar time { padding: 0; box-shadow: none; }
+.tasks button.active, .start > [aria-expanded=true] { background: var(--pink); }
+.start ul::before { content: "ruby werman"; }
+
+@media (max-width: 860px) {
+  .name { position: static; padding: 14px 8px 0; font-size: 19vw; }
+  .dial #now { min-height: 44px; margin-top: 2px; }
+}
+/* in between: one row of folders, which leaves the view open */
+@media (min-width: 600px) and (max-width: 860px) { .icons { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+@media (max-width: 860px) and (max-aspect-ratio: 3/4) { .taskbar { background: #efe8f1; } }      /* solid, as the view stops above it */

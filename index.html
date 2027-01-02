@@ -1,1 +1,100 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Welcome to my personal website!"/><link rel="apple-touch-icon" href="/logo192.png"/><link rel="manifest" href="/manifest.json"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-XWFWC2HNPS"></script><script>function gtag(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"]}),gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"}),gtag("js",new Date),gtag("config","G-XWFWC2HNPS",{allow_google_signals:!1,allow_ad_personalization_signals:!1})</script><title>Ruby Werman</title><script defer="defer" src="/static/js/main.67926a49.js"></script><link href="/static/css/main.d79582ad.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Ruby Werman</title>
+  <meta name="description" content="Ruby Werman is a software engineer in San Francisco, working on identity: how people, apps and AI agents prove who they are.">
+  <meta name="theme-color" content="#fdf3f8">
+  <link rel="canonical" href="https://rubywerman.me/">
+  <link rel="icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="logo192.png">
+  <link rel="manifest" href="manifest.json">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ruby Werman">
+  <meta property="og:description" content="Ruby Werman is a software engineer in San Francisco, working on identity: how people, apps and AI agents prove who they are.">
+  <meta property="og:url" content="https://rubywerman.me/">
+  <meta property="og:image" content="https://rubywerman.me/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="analytics.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="town.css">
+</head>
+<body>
+  <script>
+    // Sunrise and sunset over Alta Plaza for a date, as hours on a San Francisco clock.
+    // Just the standard NOAA formula, good to a minute or two; nothing is fetched.
+    function sunTimes(d) {
+      const LAT = 37.7912 * Math.PI / 180, LON = -122.4378;
+      const day = (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 864e5;
+      const g = 2 * Math.PI / 365 * (day - .5);
+      const drift = 229.18 * (.000075 + .001868 * Math.cos(g) - .032077 * Math.sin(g) - .014615 * Math.cos(2 * g) - .040849 * Math.sin(2 * g));
+      const tilt = .006918 - .399912 * Math.cos(g) + .070257 * Math.sin(g) - .006758 * Math.cos(2 * g) + .000907 * Math.sin(2 * g) - .002697 * Math.cos(3 * g) + .00148 * Math.sin(3 * g);
+      const half = Math.acos(Math.cos(90.833 * Math.PI / 180) / (Math.cos(LAT) * Math.cos(tilt)) - Math.tan(LAT) * Math.tan(tilt)) * 180 / Math.PI;
+      const noon = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 20));
+      const inZone = (timeZone) => new Date(noon.toLocaleString("en-US", { timeZone }));
+      const offset = Math.round((inZone("America/Los_Angeles") - inZone("UTC")) / 36e5);      // -8, or -7 in summer
+      return { rise: (720 - 4 * (LON + half) - drift) / 60 + offset, set: (720 - 4 * (LON - half) - drift) / 60 + offset };
+    }
+    // The lights of the day, hung on that sunrise and sunset; scene.js fades from each to the next.
+    // ?time=dusk previews one, and ?date=2027-06-21 previews another day.
+    const ask = new URLSearchParams(location.search);
+    let DAY, sun, dated;
+    function setDay() {
+      const d = /^\d{4}-\d\d-\d\d$/.test(ask.get("date")) ? new Date(ask.get("date") + "T12:00") : new Date();
+      if (dated === d.toDateString()) return false;
+      dated = d.toDateString();
+      const { rise, set } = sun = sunTimes(d);
+      DAY = [[0, "night"], [rise - 1.5, "night"], [rise - .5, "blue"], [rise + .5, "morning"], [rise + 2, "morning"], [rise + 3.6, "day"],
+             [set - 2.4, "day"], [set - .8, "golden"], [set + .1, "dusk"], [set + .7, "blue"], [set + 1.6, "night"], [24, "night"]];
+      return true;
+    }
+    setDay();
+    const hourNow = (d = new Date()) => d.getHours() + d.getMinutes() / 60;
+    function lightAt(h) {            // the two lights on either side of an hour, and how far between them it is
+      const i = DAY.findIndex(([at], n) => h >= at && h < DAY[n + 1][0]), [[a, from], [b, to]] = [DAY[i], DAY[i + 1]];
+      return { from, to, mix: from === to ? 0 : (h - a) / (b - a) };
+    }
+    const nearest = ({ from, to, mix }) => mix < .5 ? from : to;
+    const ASKED = { morning: sun.rise + 1, day: 12.5, golden: sun.set - .8, dusk: sun.set + .1, blue: sun.set + .7, night: 0 }[ask.get("time")];
+    document.body.dataset.time = nearest(lightAt(ASKED ?? hourNow()));
+  </script>
+  <canvas id="scene" width="480" height="300" aria-hidden="true"></canvas>
+  <div class="world" id="world" aria-hidden="true"></div>
+  <main class="desktop" id="desktop">
+    <h1 class="name"><img src="images/name.png" width="364" height="56" alt="Ruby Werman" draggable="false"></h1>
+    <div class="spots" id="spots" role="group" aria-label="Spots on the map"></div>
+    <section class="says" id="says" aria-live="polite"><noscript><p>Ruby Werman is a software engineer in San Francisco, working on identity: how people, apps and AI agents prove who they are. Find me on <a href="https://github.com/rubywerman">GitHub</a> and <a href="https://www.linkedin.com/in/rubywerman/">LinkedIn</a>.</p></noscript></section>
+  </main>
+  <footer class="taskbar">
+    <a class="privacy" href="#privacy">privacy</a>
+    <nav class="dock" aria-label="Sections">
+      <a href="#about"><svg class="ico" viewBox="50 2 190 160" aria-hidden="true"><circle cx="145" cy="82" r="68"/><path d="M118 62v14M172 62v14M108 98q37 40 74 0"/></svg><span>about</span></a>
+      <a href="#work"><svg class="ico" viewBox="50 2 190 160" aria-hidden="true"><path d="M62 56h166v92H62z"/><path d="M116 56V32h58v24M62 100h166"/><path class="f" d="M133 90h24v20h-24z"/></svg><span>work</span></a>
+      <a href="#filters"><svg class="ico" viewBox="50 2 190 160" aria-hidden="true"><path d="M98 14h94v138H98z"/><path class="f" d="M145 44l9 28 28 9-28 9-9 28-9-28-28-9 28-9z"/></svg><span>filters</span></a>
+      <a href="#map"><svg class="ico" viewBox="50 2 190 160" aria-hidden="true"><path d="M62 42l55-16 56 16 55-16v108l-55 16-56-16-55 16zM117 26v108M173 42v108"/></svg><span>map</span></a>
+      <a href="#projects" hidden><svg class="ico" viewBox="50 2 190 160" aria-hidden="true"><path d="M62 146V26h58l18 22h90v98zM62 72h166"/></svg><span>projects</span></a>
+    </nav>
+    <div class="sky">
+      <div class="dial" id="dial" hidden>
+        <div class="ring" id="ring" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="24">
+          <canvas width="92" height="92" aria-hidden="true"></canvas>
+        </div>
+        <p><b id="mood"></b><span id="hour"></span><button type="button" id="now">now</button></p>
+      </div>
+      <button class="clock" id="light" type="button" title="Change the time of day" aria-expanded="false" aria-controls="dial"><canvas width="13" height="13" aria-hidden="true"></canvas><span class="sr">Change the time of day, </span><time id="clock"></time></button>
+    </div>
+  </footer>
+  <script src="content.js"></script>
+  <script src="windows.js"></script>
+  <script src="scene-colors.js"></script>
+  <script src="scene.js"></script>
+  <script src="map.js"></script>
+  <script src="fog.js"></script>
+  <script src="phone.js"></script>
+  <script src="plane.js"></script>
+  <script src="rocket.js"></script>
+  <script src="snow.js"></script>
+</body>
+</html>
