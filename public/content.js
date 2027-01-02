@@ -86,6 +86,7 @@ const SPOTS = {
     { name: "Presidio Ecology Trail", path: [[37.7966, -122.458], [37.7955, -122.4593], [37.7943, -122.4607], [37.7931, -122.4593], [37.792, -122.4578], [37.7909, -122.458]], note: "Main Post to Inspiration Point" },
     { name: "Sunset Dunes", path: [[37.7639, -122.5105], [37.7584, -122.5097], [37.7528, -122.509], [37.7454, -122.5079], [37.7417, -122.5075], [37.7356, -122.5067]], note: "Lincoln to Sloat, by the ocean" },
     { name: "Macondray Lane", at: [37.7991, -122.4161], note: "Russian Hill" },
+    { name: "St. Francis Wood", at: [37.7347, -122.4683], note: "By West Portal" },
   ],
   "want to go": [
     { name: "La Cigale", at: [37.7344, -122.4334], note: "Glen Park" },
