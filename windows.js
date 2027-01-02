@@ -41,6 +41,8 @@ function say(name) {
 // Until projects is ready, its button stays out of the footer.
 buttons.find((b) => b.hash === "#projects").hidden = !PROJECTS_OPEN;
 
+document.getElementById("maptext").textContent = MAP_TEXT;       // shows on the map, under the name
+
 let sheet = null;
 const close = () => { location.hash = location.hash.split("/")[0]; };
 

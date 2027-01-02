@@ -7,7 +7,18 @@
   --line: #2a2653;
   --scene: round(up, max(100vw, 160vh), 480px);   /* how wide the view is drawn */
   --lift: 0px;                                      /* how far it sits above the bottom of the window */
+
+  /* The name fits between the top of the window and the words on the water, whatever the window's shape. */
+  --px: calc(var(--scene) / 480);                   /* one of the view's pixels */
+  --top: 3vh;
+  --full: min(100vw - 8px, 364 * var(--px));        /* the name at full size; it's 6.5 times as wide as it is tall */
+  --words: min(112 * var(--px) + var(--lift), max(106 * var(--px) + var(--lift), 100dvh - 55 * var(--px) - var(--top) - var(--full) / 6.5), 100dvh - 34 * var(--px) - 96px);      /* the words' distance from the bottom: a little lower when it's tight */
+  --room: calc(100dvh - var(--words) - 34 * var(--px) - var(--top));
+  /* leaves the plane its lane on the filters page, unless that would make the name too small */
+  --name: min(var(--full), max(200px, (var(--room) - 21 * var(--px)) * 6.5, min((var(--room) - 4 * var(--px)) * 6.5, 45vw)));
 }
+@media (min-resolution: 2dppx) { :root { --scene: round(up, max(100vw, 160vh), 240px); } }      /* sharper screens can take finer steps */
+@media (min-aspect-ratio: 3/2) and (max-height: 820px) { :root { --top: 1.5vh; } }
 /* On a phone the view is drawn bigger and sits on top of the footer, so there's less sky and the water is higher. */
 @media (max-width: 860px) and (max-aspect-ratio: 3/4) {
   :root { --scene: round(205vh, 240px); --lift: 64px; }

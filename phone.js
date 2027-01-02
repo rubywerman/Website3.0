@@ -126,15 +126,16 @@ function lay() {
   const area = desktop.getBoundingClientRect(), name = document.querySelector(".name img").getBoundingClientRect(), box = says.getBoundingClientRect(), keys = 50, gap = 10;
   const words = [...says.querySelectorAll("p span")].map((w) => w.getBoundingClientRect());
   const right = Math.max(box.left, ...words.map((r) => r.right)) + 20, low = Math.max(box.top, ...words.map((r) => r.bottom));
-  const px = document.getElementById("scene").offsetWidth / 480, roof = name.bottom + gap + (still.matches ? 0 : 19 * px);      // leaves the plane its lane under the name
+  const px = document.getElementById("scene").offsetWidth / 480, roof = name.bottom + gap + (still.matches || name.bottom + 19 * px >= box.top ? 0 : 19 * px);      // leaves the plane its lane under the name, when it has one
   const soft = 11 * px;       // the fog reaches a little past the words
   const size = (w, h, most) => Math.floor(Math.min(w / W, h / H, most) * 4) / 4;
   const beside = size(area.right - right - keys - gap, area.bottom - roof - gap, 4), above = size(area.width - keys * 2, box.top - soft - roof, 3), below = size(area.width - keys * 2, area.bottom - low - soft - gap, 3);
+  const side = beside >= 1.5 || beside >= Math.max(above, below);
   let u, x, y, top, end;
-  if (beside >= 1.5) { u = beside; x = right + (area.right - right - gap - W * u - keys) / 2; top = roof; end = area.bottom - gap; }
+  if (side) { u = Math.max(.75, beside); x = right + (area.right - right - gap - W * u - keys) / 2; top = roof; end = area.bottom - gap; }
   else { [u, top, end] = above * 1.1 >= below ? [above, roof, box.top - soft] : [below, low + soft, area.bottom - gap]; u = Math.max(1, u); x = area.left + (area.width - W * u) / 2; }
   y = top + Math.max(0, (end - top - H * u) / 2);
-  window.fogStop = beside >= 1.5 ? x - 2 * px : Infinity;                  // the fog thins out before it gets to the phone: see fog.js
+  window.fogStop = side ? x - 2 * px : Infinity;                  // the fog thins out before it gets to the phone: see fog.js
   phone.style.setProperty("--u", `${u}px`);
   phone.style.setProperty("--fit", 80 * u / 300);                            // the player thinks it's 300 wide, so its buttons shrink along
   Object.assign(phone.style, { left: `${Math.round(x - area.left)}px`, top: `${Math.round(y - area.top)}px` });
