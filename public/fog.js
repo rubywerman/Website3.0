@@ -84,7 +84,7 @@ function draw() {
       const oy = Math.max(0, Math.abs(y - b.y) - b.up * (1 - ox * .8)) / b.soft, v = 1 - Math.hypot(ox, oy) - b.thin;
       if (v > d) { d = v; back = b.back; }
     }
-    if (d <= 0 || y < roof + B[(y & 3) * 4 + (x & 3)] * 3) continue;
+    if (d <= 0 || y < roof - 3 + B[(y & 3) * 4 + (x & 3)] * 3) continue;
     const at = x + back * .7;            // the puffs travel along with their bank
     const puff = noise(at / 22 - s, y / 5) * .6 + noise(at / 9 - s * 1.6, y / 3 + 9) * .4, b = B[(y & 3) * 4 + (x & 3)];
     const v = d >= 1 ? 1 : d * 1.5 - (1 - puff) * .75 * (1 - d * .5);

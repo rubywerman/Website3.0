@@ -8,6 +8,8 @@ const WORK = `I'm a senior software engineer at Tableau, where I lead cross-team
 
 const BEFORE = `I supported launch control for Artemis I at ${to("https://www.nasa.gov/humans-in-space/nasa-certifies-new-launch-control-system-for-artemis-i/", "NASA")}, used machine learning to classify clouds at ${to("https://datascience.uchicago.edu/people/ruby-werman/", "UChicago")}, and wrote open source as an ${to("https://github.blog/2020-06-24-welcome-to-the-inaugural-class-of-mlh-fellows/", "MLH Fellow")}. ${to("#work", "Back to now")}`;
 
+const MAP_TEXT = "My spots around SF";
+
 const PRIVACY = `I use Google Analytics cookies to count visits. ${to("https://www.google.com/policies/privacy/partners/", "How Google uses this data")}. Videos load from TikTok, which may collect data too.`;
 
 const FILTERS_TEXT = (brands) => `I make ${to("https://www.tiktok.com/@rubywermfilters", "TikTok filters")}, with 3.1 billion views so far. Some were for ${brands}.`;
